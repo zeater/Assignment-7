@@ -1,0 +1,24 @@
+const router = require("express").Router();
+const controller = require("../controllers/book.controller");
+
+router.post("/collection/books", controller.createCollection);
+router.post("/test", controller.testInsert);
+router.post("/collection/authors", controller.createAuthor);
+router.post("/collection/logs/capped", controller.createCappedLogs);
+router.post("/collection/books/index", controller.createIndex);
+router.post("/books", controller.insertBook);
+router.post("/books/batch", controller.insertManyBooks);
+router.post("/logs", controller.insertLog);
+router.patch("/books/update-year", controller.updateBookYear);
+router.get("/books/title", controller.getBookByTitle);
+router.get("/books/between-years", controller.getBooksBetweenYears);
+router.get("/books/genre/science-fiction",controller.getScienceFictionBooks);
+router.get("/books/skip-limit", controller.skipLimitBooks);
+router.get("/books/year-integer", controller.getYearIntegerBooks);
+router.get("/books/exclude-genres", controller.excludeGenresBooks);
+router.delete("/books/before-year", controller.deleteBeforeYear);
+router.get("/books/aggregate1", controller.aggregateAfter2000);
+router.get("/books/aggregate2", controller.aggregateProject);
+router.get("/books/aggregate3", controller.aggregateUnwind);
+router.get("/books/aggregate4", controller.aggregateLookup);
+module.exports = router;
