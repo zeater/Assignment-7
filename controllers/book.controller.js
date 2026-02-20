@@ -35,7 +35,7 @@ exports.createCappedLogs = async (req, res) => {
 
   await db.createCollection("logs", {
     capped: true,
-    size: 1024 * 1024   // 1MB
+    size: 1024 * 1024  
   });
 
   res.json({ ok: 1 });
@@ -100,8 +100,8 @@ exports.insertLog = async (req, res) => {
 
 exports.updateBookYear = async (req, res) => {
   const updated = await Book.updateOne(
-    { title: "future" },   // filter
-    { year: 2022 }             // update
+    { title: "future" },
+    { year: 2022 }
   );
 
   res.json(updated);
@@ -138,7 +138,7 @@ exports.getScienceFictionBooks = async (req, res) => {
 
 exports.skipLimitBooks = async (req, res) => {
   const books = await Book.find()
-    .sort({ year: -1 })  // descending
+    .sort({ year: -1 })
     .skip(2)
     .limit(3);
 
